@@ -1,0 +1,14 @@
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\bin\Debug\net9.0\RACourses.DAL.deps.json
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\bin\Debug\net9.0\RACourses.DAL.runtimeconfig.json
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\bin\Debug\net9.0\RACourses.DAL.dll
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\bin\Debug\net9.0\RACourses.DAL.pdb
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.csproj.AssemblyReference.cache
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.GeneratedMSBuildEditorConfig.editorconfig
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.AssemblyInfoInputs.cache
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.AssemblyInfo.cs
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.csproj.CoreCompileInputs.cache
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.dll
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\refint\RACourses.DAL.dll
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.pdb
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.genruntimeconfig.cache
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\ref\RACourses.DAL.dll
