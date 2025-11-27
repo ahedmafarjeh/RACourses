@@ -12,6 +12,9 @@ namespace RACourses.BLL.Services.Interfaces
     public interface IReviewService
     {
         Task<int> AddReviewAsync(string studentId, ReviewRequest request);
-        Task<List<ReviewResponse>> GetCourseReviewsAsync(int courseId);
+        Task<List<ReviewResponse>> GetCourseReviewsAsync(string courseId);
+        Task<int> DeleteReview(string studentId, string courseId);
+        Task<int> UpdateReview(string studentId,ReviewRequest request);
+
     }
 }

@@ -10,7 +10,7 @@ namespace RACourses.BLL.Services.Interfaces
 {
     public interface ICertificateService
     {
-        Task<Certificate> GenerateCertificateAsync(string studentId, string studentName, int courseId, HttpRequest request);
+        Task<Certificate> GenerateCertificateAsync(string studentId, string studentName, string courseId, HttpRequest request);
 
     }
 }

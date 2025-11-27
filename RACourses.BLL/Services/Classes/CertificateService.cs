@@ -31,7 +31,7 @@ namespace RACourses.BLL.Services.Classes
             this.enrollmentRepository = enrollmentRepository;
         }
 
-        public async Task<Certificate> GenerateCertificateAsync(string studentId, string studentName, int courseId,HttpRequest request)
+        public async Task<Certificate> GenerateCertificateAsync(string studentId, string studentName, string courseId,HttpRequest request)
         {
             var enrollment = await enrollmentRepository.GetEnrollmentCourseAsync(courseId,studentId);
             if (enrollment == null || enrollment .Progress != 100.0)
@@ -53,7 +53,7 @@ namespace RACourses.BLL.Services.Classes
             var document = new CertificateDocument(studentName, course.Title, DateTime.UtcNow);
             document.GeneratePdf(filePath);
 
-           
+
             var certificate = new Certificate
             {
                 StudentId = studentId,

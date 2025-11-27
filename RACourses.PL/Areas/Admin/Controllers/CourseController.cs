@@ -36,7 +36,7 @@ namespace RACourses.PL.Areas.Admin.Controllers
             return Ok(courses);
         }
         [HttpGet("{courseId}")]
-        public async Task<ActionResult<CourseResponse>> GetCourse([FromRoute] int courseId)
+        public async Task<ActionResult<CourseResponse>> GetCourse([FromRoute] string courseId)
         {
             try
             {
@@ -56,7 +56,7 @@ namespace RACourses.PL.Areas.Admin.Controllers
         }
         
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteCourse([FromRoute] int id)
+        public async Task<IActionResult> DeleteCourse([FromRoute] string id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var role = User.FindFirstValue(ClaimTypes.Role);
@@ -67,7 +67,7 @@ namespace RACourses.PL.Areas.Admin.Controllers
         }
 
         [HttpPatch("{courseId}")]
-        public async Task<IActionResult> UpdateCourse([FromRoute]int courseId,[FromForm] CourseRequest courseRequest)
+        public async Task<IActionResult> UpdateCourse([FromRoute]string courseId,[FromForm] CourseRequest courseRequest)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var role = User.FindFirstValue(ClaimTypes.Role);
@@ -75,7 +75,7 @@ namespace RACourses.PL.Areas.Admin.Controllers
             return Ok(result);
         }
         [HttpGet("{courseId}/lessons")]
-        public async Task<ActionResult<LessonResponse>> GetCourseLessons([FromRoute] int courseId)
+        public async Task<ActionResult<LessonResponse>> GetCourseLessons([FromRoute] string courseId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var userRole = User.FindFirstValue(ClaimTypes.Role);
@@ -84,13 +84,13 @@ namespace RACourses.PL.Areas.Admin.Controllers
             return Ok(result);
         }
         [HttpPatch("PublishCourse/{courseId}")]
-        public async Task<IActionResult> PublishCourse([FromRoute] int courseId)
+        public async Task<IActionResult> PublishCourse([FromRoute] string courseId)
         {
             var result = await courseService.MakeCoursePublishedAsync(courseId);
             return result? Ok(new {message = "Course Published Successfully"}) : BadRequest(new {message = "course already published"});
         }
         [HttpGet("CheckCourseIsPulished/{courseId}")]
-        public async Task<IActionResult> CheckCourseIsPublished([FromRoute]int courseId)
+        public async Task<IActionResult> CheckCourseIsPublished([FromRoute]string courseId)
         {
             var result = await courseService.CheckCourseIsPublished(courseId);
             return result ? Ok(new {message = "Course is published" }) : Ok(new { message = "Course is not published"});

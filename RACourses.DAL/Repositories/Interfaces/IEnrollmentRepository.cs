@@ -9,9 +9,11 @@ namespace RACourses.DAL.Repositories.Interfaces
 {
     public interface IEnrollmentRepository:IGenericRepository<Enrollment>
     {
-       Task<Enrollment> GetEnrollmentCourseAsync(int courseId, string userId);
-        Task<List<Course>> GetStudentCoursesAsync(string studentId);
-       Task<Enrollment> GetByPaymentIdAsync(string paymentId);
+       Task<Enrollment> GetEnrollmentCourseAsync(string courseId, string userId);
+       Task<List<Course>> GetStudentCoursesAsync(string studentId);
+       //Task<Enrollment> GetByPaymentIdAsync(string paymentId);
+       Task<double> GetTotalRevenueAsync();
+
 
     }
 }

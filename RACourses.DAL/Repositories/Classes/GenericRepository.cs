@@ -33,6 +33,10 @@ namespace RACourses.DAL.Repositories.Classes
         {
             return await context.Set<T>().FindAsync(Id);
         }
+        public async Task<T> GetByIdAsync(string Id)
+        {
+            return await context.Set<T>().FindAsync(Id);
+        }
 
         public async Task<int> RemoveAsync(T entity)
         {

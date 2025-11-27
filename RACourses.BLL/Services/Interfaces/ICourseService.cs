@@ -17,13 +17,13 @@ namespace RACourses.BLL.Services.Interfaces
         Task<List<CourseResponse>> GetInstructorCoursesAsync(string instructorId, HttpRequest httpRequest);
         Task<object> GetPublishedCoursesAsync(HttpRequest httpRequest);
         Task<List<CourseResponse>> GetAllCoursesAsync(HttpRequest httpRequest);
-        Task<CourseResponse> GetCourseAsync(HttpRequest httpRequest, int courseId);
-        Task<int> RemoveCourseAsync(int Id, string UserId, string userRole);
-        Task<int> UpdateCourseAsync(int Id, CourseRequest request, HttpRequest httpRequest, string? instructorId, string userRole);
-        Task<double> GetCourseProgress(int courseId, string studentId);
-        Task<List<LessonResponse>> GetCourseLessonsAsync(HttpRequest httpRequest, int courseId, string userId, string userRole);
-        Task<bool> MakeCoursePublishedAsync(int courseId);
-        Task<bool> CheckCourseIsPublished(int courseId);
+        Task<CourseResponse> GetCourseAsync(HttpRequest httpRequest, string courseId);
+        Task<int> RemoveCourseAsync(string Id, string UserId, string userRole);
+        Task<int> UpdateCourseAsync(string Id, CourseRequest request, HttpRequest httpRequest, string? instructorId, string userRole);
+        Task<double> GetCourseProgress(string courseId, string studentId);
+        Task<List<LessonResponse>> GetCourseLessonsAsync(HttpRequest httpRequest, string courseId, string userId, string userRole);
+        Task<bool> MakeCoursePublishedAsync(string courseId);
+        Task<bool> CheckCourseIsPublished(string courseId);
         Task<object> GetStudentCourses(string studentId, HttpRequest httpRequest);
 
 

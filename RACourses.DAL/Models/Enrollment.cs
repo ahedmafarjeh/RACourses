@@ -13,7 +13,7 @@ namespace RACourses.DAL.Models
     {
         public string StudentId { get; set; }
         public ApplicationUser Student { get; set; }
-        public int CourseId { get; set; }
+        public string CourseId { get; set; }
         public Course Course { get; set; }
         public double Price { get; set; }
         public DateTime EnrolledAt { get; set; } = DateTime.UtcNow;

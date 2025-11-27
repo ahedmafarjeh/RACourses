@@ -17,7 +17,7 @@ namespace RACourses.DAL.Models
         public int Order { get; set; }
         public DateTime CreatedAt { get ; set ; }
         public DateTime UpdatedAt { get ; set; }
-        public int CourseId { get; set; }
+        public string CourseId { get; set; }
         public Course Course { get; set; }
         
     }

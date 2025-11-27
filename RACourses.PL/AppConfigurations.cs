@@ -25,6 +25,7 @@ namespace RACourses.PL
             services.AddScoped<IStudentLessonProgressRepository,StudentLessonProgressRepository>();
             services.AddScoped<ICertificateRepository,CertificateRepository>();
             services.AddScoped<IReviewRepository, ReviewRepository>();
+            services.AddScoped<IUserRepository,UserRepository>();
 
             services.AddScoped<ICategoryService,CategoryService>();
             services.AddScoped<ICourseService,CourseService>();
@@ -34,7 +35,8 @@ namespace RACourses.PL
             services.AddScoped<ICheckoutService,CheckoutService>();
             services.AddScoped<ICertificateService,CertificateService>();
             services.AddScoped<IReviewService, ReviewService>();
-
+            services.AddScoped<IUserService,UserService>();
+            services.AddScoped<IAdminService,AdminService>();
 
         }
     }

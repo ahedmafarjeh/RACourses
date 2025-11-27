@@ -12,3 +12,4 @@ D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DA
 D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.pdb
 D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.genruntimeconfig.cache
 D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\ref\RACourses.DAL.dll
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.DAL\obj\Debug\net9.0\RACourses.DAL.sourcelink.json

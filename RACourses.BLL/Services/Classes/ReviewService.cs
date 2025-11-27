@@ -49,14 +49,29 @@ namespace RACourses.BLL.Services.Classes
             var review = request.Adapt<Review>();
             review.StudentId = studentId;
             return await reviewRepository.AddReviewAsync(review);
+
         }
 
-        
-
-        public async Task<List<ReviewResponse>> GetCourseReviewsAsync(int courseId)
+        public async Task<List<ReviewResponse>> GetCourseReviewsAsync(string courseId)
         {
             var reviews = await reviewRepository.GetReviewsByCourseAsync(courseId);
             return reviews.Select(r => r.Adapt<ReviewResponse>()).ToList();
+        }
+        public async Task<int> DeleteReview(string studentId, string courseId)
+        {
+            return await reviewRepository.DeleteReviewAsync(studentId,courseId);
+        }
+        public async Task<int> UpdateReview(string studentId,ReviewRequest request)
+        {
+            var review = await reviewRepository.GetReviewAsync(studentId, request.CourseId);
+            if (review == null)
+            {
+                throw new Exception("This review is not found");
+            }
+
+            var updatedReview = request.Adapt(review);
+            updatedReview.StudentId = studentId;
+            return await reviewRepository.UpdateReviewAsync(updatedReview);
         }
 
     }

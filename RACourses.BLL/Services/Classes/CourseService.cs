@@ -54,7 +54,7 @@ namespace RACourses.BLL.Services.Classes
             return await repository.AddAsync(course);
         }
 
-        public async Task<CourseResponse> GetCourseAsync(HttpRequest httpRequest, int courseId)
+        public async Task<CourseResponse> GetCourseAsync(HttpRequest httpRequest, string courseId)
         {
             var course = await repository.GetByIdAsync(courseId);
             if (course == null)
@@ -115,7 +115,7 @@ namespace RACourses.BLL.Services.Classes
             {
                 throw new Exception("There are no published courses");
             }
-            return publishedCourses.Select(c => new 
+            return publishedCourses.Select(c => new
             {
                 c.Id,
                 c.Title,
@@ -138,7 +138,7 @@ namespace RACourses.BLL.Services.Classes
         //        if (course == null)
         //        {
         //            return new List<CourseResponse>();
-                    
+
         //        }
         //        courses.Add(course!);
         //    }
@@ -160,7 +160,7 @@ namespace RACourses.BLL.Services.Classes
         //        }
         //    }
 
-            
+
         //    return  courses.Select(c => new CourseResponse()
         //    {
         //        Id = c.Id,
@@ -172,22 +172,24 @@ namespace RACourses.BLL.Services.Classes
 
         //}
 
-        public async Task<int> RemoveCourseAsync(int Id, string UserId, string userRole)
+        public async Task<int> RemoveCourseAsync(string Id, string UserId, string userRole)
         {
+
             var course = await repository.GetByIdAsync(Id);
-            if(course == null)
+            if (course == null)
             {
                 return 0;
             }
-            if(userRole == "Instructor" && UserId != course.InstructorId)
+            if (userRole == "Instructor" && UserId != course.InstructorId)
             {
                 return -1;
             }
             return await repository.RemoveAsync(course);
         }
 
-        public async Task<int> UpdateCourseAsync(int Id, CourseRequest request,HttpRequest httpRequest ,string? instructorId, string userRole)
+        public async Task<int> UpdateCourseAsync(string Id, CourseRequest request, HttpRequest httpRequest, string? instructorId, string userRole)
         {
+
             var course = await repository.GetByIdAsync(Id);
             if (course == null)
             {
@@ -210,11 +212,19 @@ namespace RACourses.BLL.Services.Classes
             return await repository.UpdateAsync(updatedCourse);
         }
 
-        public async Task<double> GetCourseProgress(int courseId, string studentId)
+        public async Task<double> GetCourseProgress(string courseId, string studentId)
         {
             var allCourseLessons = await lessonRepository.GetCourseLessonsAsync(courseId);
+            if (allCourseLessons == null || allCourseLessons.Count() == 0)
+            {
+                throw new Exception("There are no lessons for this course");
+            }
             var totalCourseLessons = allCourseLessons.Count();
             var completedLesson = await progressRepository.GetCompletedLessonsAsync(courseId, studentId);
+            if (completedLesson == null || completedLesson == 0)
+            {
+                throw new Exception("There are no complitaed lessons");
+            }
             double courseProgress = (double)completedLesson / totalCourseLessons * 100;
             var enrollment = await enrollmentRepository.GetEnrollmentCourseAsync(courseId, studentId);
             if (enrollment != null)
@@ -229,13 +239,13 @@ namespace RACourses.BLL.Services.Classes
             return courseProgress;
         }
 
-        public async Task<List<LessonResponse>> GetCourseLessonsAsync(HttpRequest httpRequest, int courseId, string userId, string userRole)
+        public async Task<List<LessonResponse>> GetCourseLessonsAsync(HttpRequest httpRequest, string courseId, string userId, string userRole)
         {
             var courseLessons = await lessonRepository.GetCourseLessonsAsync(courseId);
             var course = await repository.GetByIdAsync(courseId);
-            if (courseLessons == null)
+            if (courseLessons == null || courseLessons.Count == 0)
             {
-                throw new Exception("This course doesn’t contain any materials");
+                throw new Exception("This course doesn’t contain any materials or Course not found");
             }
             if (userRole == "Instructor" && userId != course.InstructorId)
             {
@@ -260,7 +270,7 @@ namespace RACourses.BLL.Services.Classes
 
         }
 
-        public async Task<bool> MakeCoursePublishedAsync(int courseId)
+        public async Task<bool> MakeCoursePublishedAsync(string courseId)
         {
             var course = await repository.GetByIdAsync(courseId);
             if (course == null)
@@ -276,10 +286,11 @@ namespace RACourses.BLL.Services.Classes
             return true;
         }
 
-       public async Task<bool> CheckCourseIsPublished(int courseId)
+       public async Task<bool> CheckCourseIsPublished(string courseId)
         {
+
             var course = await repository.GetByIdAsync(courseId);
-            if(course == null)
+            if (course == null)
             {
                 throw new Exception("Course not found");
             }

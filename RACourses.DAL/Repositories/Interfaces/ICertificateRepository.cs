@@ -9,7 +9,7 @@ namespace RACourses.DAL.Repositories.Interfaces
 {
     public interface ICertificateRepository
     {
-        Task<Certificate> GetByStudentAndCourseAsync(string studentId, int courseId);
+        Task<Certificate> GetByStudentAndCourseAsync(string studentId, string courseId);
         Task AddAsync(Certificate certificate);
     }
 }

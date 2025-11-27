@@ -37,7 +37,7 @@ namespace RACourses.BLL.Services.Classes
             this.userManager = userManager;
         }
 
-        public async Task<CheckOutResponse> ProccessPaymentAsync(int courseId,string userId ,HttpRequest httpRequest)
+        public async Task<CheckOutResponse> ProccessPaymentAsync(string courseId,string userId ,HttpRequest httpRequest)
         {
             var isEnrollmentFound = await enrollmentRepository.GetEnrollmentCourseAsync(courseId,userId);
             if (isEnrollmentFound != null)
@@ -54,7 +54,7 @@ namespace RACourses.BLL.Services.Classes
             {
                 CourseId = courseId,
                 StudentId = userId ,
-                Price = course.Price,
+                //Price = course.Price,
             };
             await enrollmentRepository.AddAsync(enrollment);
             var options = new SessionCreateOptions
@@ -101,7 +101,7 @@ namespace RACourses.BLL.Services.Classes
         }
 
 
-        public async Task<bool> HandlePaymentSuccessAsync(int courseId, string userId)
+        public async Task<bool> HandlePaymentSuccessAsync(string courseId, string userId)
         {
 
             var enrollmentCourse = await enrollmentRepository.GetEnrollmentCourseAsync(courseId, userId);

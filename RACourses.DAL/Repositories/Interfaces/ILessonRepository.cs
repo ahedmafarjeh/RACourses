@@ -9,7 +9,7 @@ namespace RACourses.DAL.Repositories.Interfaces
 {
     public interface ILessonRepository:IGenericRepository<Lesson>
     {
-       Task<List<Lesson>> GetCourseLessonsAsync(int courseId);
+       Task<List<Lesson>> GetCourseLessonsAsync(string courseId);
        Task<Lesson> GetLessonAndCourseAsync(int lessonId);
        
 

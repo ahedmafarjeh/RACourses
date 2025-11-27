@@ -11,8 +11,8 @@ namespace RACourses.BLL.Services.Interfaces
 {
     public interface ICheckoutService
     {
-        Task<CheckOutResponse> ProccessPaymentAsync(int courseId,string userId, HttpRequest Request);
-        Task<bool> HandlePaymentSuccessAsync(int courseId, string userId);
+        Task<CheckOutResponse> ProccessPaymentAsync(string courseId,string userId, HttpRequest Request);
+        Task<bool> HandlePaymentSuccessAsync(string courseId, string userId);
         //Task<(bool Success, string Message)> HandleStripeWebhookAsync(string json, string signature);
 
 

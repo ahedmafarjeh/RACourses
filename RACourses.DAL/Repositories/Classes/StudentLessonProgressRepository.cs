@@ -24,7 +24,7 @@ namespace RACourses.DAL.Repositories.Classes
             return await context.StudentLessonProgresses.FirstOrDefaultAsync(p => p.StudentId == studentId && p.LessonId == lessonId);
         }
 
-        public async Task<int> GetCompletedLessonsAsync(int courseId, string studentId)
+        public async Task<int> GetCompletedLessonsAsync(string courseId, string studentId)
         {
             return await context.StudentLessonProgresses.CountAsync(
                 p => p.StudentId == studentId && p.Lesson.CourseId == courseId && p.IsCompleted == true

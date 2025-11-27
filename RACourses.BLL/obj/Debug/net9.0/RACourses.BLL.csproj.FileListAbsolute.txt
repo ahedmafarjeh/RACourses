@@ -32,3 +32,4 @@ D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.BL
 D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.BLL\bin\Debug\net9.0\LatoFont\Lato-Thin.ttf
 D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.BLL\bin\Debug\net9.0\LatoFont\Lato-ThinItalic.ttf
 D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.BLL\bin\Debug\net9.0\LatoFont\OFL.txt
+D:\Full Stack Projects\backend\API\Online Course Platform\RACourses\RACourses.BLL\obj\Debug\net9.0\RACourses.BLL.sourcelink.json

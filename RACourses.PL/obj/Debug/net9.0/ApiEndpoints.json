@@ -134,7 +134,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -160,7 +160,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       },
       {
@@ -201,7 +201,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -227,7 +227,7 @@
     "Parameters": [
       {
         "Name": "id",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -243,7 +243,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -275,7 +275,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -311,7 +311,7 @@
       },
       {
         "Name": "CourseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -372,7 +372,7 @@
       },
       {
         "Name": "CourseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -389,6 +389,179 @@
       {
         "Name": "lessonId",
         "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.ReviewController",
+    "Method": "GetReviews",
+    "RelativePath": "api/Admin/Review/{courseId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "courseId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[RACourses.DAL.DTO.Responses.ReviewResponse, RACourses.DAL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.ReviewController",
+    "Method": "DeleteReview",
+    "RelativePath": "api/Admin/Review/{courseId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "studentId",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "courseId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.StatsController",
+    "Method": "GetStats",
+    "RelativePath": "api/Admin/Stats/{limit}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "limit",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "RACourses.DAL.DTO.Responses.AdminStatsDTO",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.UserController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/Admin/User",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.UserController",
+    "Method": "GetUserById",
+    "RelativePath": "api/Admin/User/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.UserController",
+    "Method": "BlockUser",
+    "RelativePath": "api/Admin/User/block/{userId}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "days",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.UserController",
+    "Method": "ChangeRole",
+    "RelativePath": "api/Admin/User/changeRole/{userId}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "RACourses.DAL.DTO.Requests.ChangeRoleRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.UserController",
+    "Method": "IsBlockUser",
+    "RelativePath": "api/Admin/User/isblock/{userId}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Admin.Controllers.UserController",
+    "Method": "UnBlockUser",
+    "RelativePath": "api/Admin/User/unblock/{userId}",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -625,7 +798,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -651,7 +824,7 @@
     "Parameters": [
       {
         "Name": "id",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -683,7 +856,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -719,7 +892,7 @@
       },
       {
         "Name": "CourseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -760,7 +933,7 @@
       },
       {
         "Name": "CourseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -792,7 +965,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -808,7 +981,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -824,7 +997,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       },
       {
@@ -865,7 +1038,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -891,7 +1064,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -926,30 +1099,31 @@
   {
     "ContainingType": "RACourses.PL.Areas.Student.Controllers.ReviewController",
     "Method": "AddReview",
-    "RelativePath": "api/Student/Review/{courseId}",
+    "RelativePath": "api/Student/Review",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "courseId",
-        "Type": "System.Int32",
+        "Name": "request",
+        "Type": "RACourses.DAL.DTO.Requests.ReviewRequest",
         "IsRequired": true
-      },
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Student.Controllers.ReviewController",
+    "Method": "UpdateReview",
+    "RelativePath": "api/Student/Review",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
       {
-        "Name": "CourseId",
-        "Type": "System.Int32",
-        "IsRequired": false
-      },
-      {
-        "Name": "Comment",
-        "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "Rating",
-        "Type": "System.Int32",
-        "IsRequired": false
+        "Name": "request",
+        "Type": "RACourses.DAL.DTO.Requests.ReviewRequest",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
@@ -964,7 +1138,7 @@
     "Parameters": [
       {
         "Name": "courseId",
-        "Type": "System.Int32",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -979,5 +1153,21 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "RACourses.PL.Areas.Student.Controllers.ReviewController",
+    "Method": "DeleteReview",
+    "RelativePath": "api/Student/Review/{courseId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "courseId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

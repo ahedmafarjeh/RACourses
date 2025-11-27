@@ -20,7 +20,7 @@ namespace RACourses.PL.Areas.Student.Controllers
             this.certificateService = certificateService;
         }
         [HttpPost("generate/{courseId}")]
-        public async Task<IActionResult> GenerateCertificate(int courseId)
+        public async Task<IActionResult> GenerateCertificate(string courseId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var studentName = User.FindFirstValue(ClaimTypes.Name);

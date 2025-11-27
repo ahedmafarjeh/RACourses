@@ -21,7 +21,7 @@ namespace RACourses.PL.Areas.Student.Controllers
         }
 
         [HttpPost("Payment")]
-        public async Task<IActionResult> Payment([FromQuery] int courseId)
+        public async Task<IActionResult> Payment([FromQuery] string courseId)
         {
             try
             {
@@ -36,7 +36,7 @@ namespace RACourses.PL.Areas.Student.Controllers
         }
         [HttpGet("Success/{courseId}/{studentId}")]
         [AllowAnonymous]
-        public async Task<IActionResult> Success([FromRoute] int courseId, string studentId)
+        public async Task<IActionResult> Success([FromRoute] string courseId, string studentId)
         {
             //return Ok(new { message = "Payment successful! Thank you." });
             var result = await checkoutService.HandlePaymentSuccessAsync(courseId, studentId);

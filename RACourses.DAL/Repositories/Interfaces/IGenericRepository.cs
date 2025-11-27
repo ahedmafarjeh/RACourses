@@ -11,6 +11,7 @@ namespace RACourses.DAL.Repositories.Interfaces
         Task<int> AddAsync(T entity);
         Task<IEnumerable<T>> GetAllAsync();
         Task<T> GetByIdAsync(int Id);
+        Task<T> GetByIdAsync(string Id);
         Task<int> RemoveAsync(T entity);
         Task<int> UpdateAsync(T entity);
     }

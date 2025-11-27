@@ -36,7 +36,7 @@ namespace RACourses.PL.Areas.Student.Controllers
         }
 
         [HttpPost("GetCourseProgress/{courseId}")]
-        public async Task<IActionResult> GetCourseProgress(int courseId)
+        public async Task<IActionResult> GetCourseProgress(string courseId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             
@@ -45,7 +45,7 @@ namespace RACourses.PL.Areas.Student.Controllers
             return Ok(result);
         }
         [HttpGet("{courseId}/lessons")]
-        public async Task<ActionResult<LessonResponse>> GetCourseLessons([FromRoute] int courseId)
+        public async Task<ActionResult<LessonResponse>> GetCourseLessons([FromRoute] string courseId)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var userRole = User.FindFirstValue(ClaimTypes.Role);

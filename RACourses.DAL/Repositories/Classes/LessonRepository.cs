@@ -19,7 +19,7 @@ namespace RACourses.DAL.Repositories.Classes
             this.context = context;
         }
 
-       public async Task<List<Lesson>> GetCourseLessonsAsync(int courseId)
+       public async Task<List<Lesson>> GetCourseLessonsAsync(string courseId)
         {
             return await context.Lessons.Include(l => l.Course).Where(l => l.CourseId == courseId).ToListAsync();
         }

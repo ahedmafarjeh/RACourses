@@ -13,6 +13,6 @@ namespace RACourses.DAL.DTO.Requests
         public string Content { get; set; }
         public IFormFile Video { get; set; }
         public int Order { get; set; }
-        public int CourseId { get; set; }
+        public string CourseId { get; set; }
     }
 }

@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace RACourses.BLL.Services.Classes
 {
-    public class LessonSerice : GenericService<LessonRequest, LessonResponse, Lesson>, ILessonService
+    public class LessonSerice : ILessonService
     {
         private readonly ILessonRepository repository;
         private readonly IFileService fileService;
@@ -28,7 +28,7 @@ namespace RACourses.BLL.Services.Classes
             IFileService fileService,
             ICourseRepository courseRepository,
             IEnrollmentRepository enrollmentRepository,
-            IStudentLessonProgressRepository progressRepository) : base(repository)
+            IStudentLessonProgressRepository progressRepository) 
         {
             this.repository = repository;
             this.fileService = fileService;
@@ -72,6 +72,7 @@ namespace RACourses.BLL.Services.Classes
                 Video = $"{httpRequest.Scheme}://{httpRequest.Host}/Images/{l.Video}"
             }).ToList();
         }
+       
         
         public async Task<int> UpdateLessonAsync(HttpRequest httpRequest,int lessonId, LessonRequest request,string userId,string userRole)
         {

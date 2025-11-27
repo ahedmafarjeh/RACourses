@@ -12,7 +12,7 @@ namespace RACourses.DAL.Models
     {
         public string StudentId { get; set; }
         public ApplicationUser Student { get; set; }
-        public int CourseId { get; set; }
+        public string CourseId { get; set; }
         public Course Course { get; set; }
         public string? Comment { get; set; }
         public int Rating { get; set; }

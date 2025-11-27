@@ -19,7 +19,7 @@ namespace RACourses.DAL.Repositories.Classes
             this.context = context;
         }
 
-        public async Task<Enrollment> GetEnrollmentCourseAsync(int courseId, string userId)
+        public async Task<Enrollment> GetEnrollmentCourseAsync(string courseId, string userId)
         {
             return await context.Enrollments.Include(e => e.Course).Include(e => e.Student).FirstOrDefaultAsync(e => e.CourseId == courseId && e.StudentId == userId);
         }
@@ -27,12 +27,16 @@ namespace RACourses.DAL.Repositories.Classes
         {
             return await context.Enrollments.Where(e => e.StudentId == studentId).Select(e => e.Course).ToListAsync();
         }
-        public async Task<Enrollment> GetByPaymentIdAsync(string paymentId)
+        public async Task<double> GetTotalRevenueAsync()
         {
-            return await context.Enrollments
-                .Include(e => e.Course)
-                .Include(e => e.Student)
-                .FirstOrDefaultAsync(e => e.PaymentId == paymentId);
+            return await context.Enrollments.Include(e => e.Course).SumAsync(e=> e.Course.Price);
         }
+        //public async Task<Enrollment> GetByPaymentIdAsync(string paymentId)
+        //{
+        //    return await context.Enrollments
+        //        .Include(e => e.Course)
+        //        .Include(e => e.Student)
+        //        .FirstOrDefaultAsync(e => e.PaymentId == paymentId);
+        //}
     }
 }

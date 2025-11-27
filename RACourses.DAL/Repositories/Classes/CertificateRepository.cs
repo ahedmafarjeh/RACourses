@@ -18,7 +18,7 @@ namespace RACourses.DAL.Repositories.Classes
         {
             this.context = context;
         }
-        public async Task<Certificate> GetByStudentAndCourseAsync(string studentId, int courseId)
+        public async Task<Certificate> GetByStudentAndCourseAsync(string studentId, string courseId)
         {
             return await context.Certificates.FirstOrDefaultAsync(c => c.StudentId == studentId && c.CourseId == courseId);
         }

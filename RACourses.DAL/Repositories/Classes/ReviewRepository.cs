@@ -26,17 +26,31 @@ namespace RACourses.DAL.Repositories.Classes
             
         }
 
-        public async Task<bool> ExistsAsync(string studentId, int courseId)
+        public async Task<bool> ExistsAsync(string studentId, string courseId)
         {
             return await context.Reviews.AnyAsync(r => r.StudentId == studentId && r.CourseId == courseId);
         }
-
-        public async Task<List<Review>> GetReviewsByCourseAsync(int courseId)
+        public async Task<Review> GetReviewAsync(string studentId, string courseId)
+        {
+            return await context.Reviews.FirstOrDefaultAsync(r => r.StudentId == studentId && r.CourseId == courseId);
+        }
+        public async Task<List<Review>> GetReviewsByCourseAsync(string courseId)
         {
             return await context.Reviews
                 .Where(r => r.CourseId == courseId)
                 .Include(r => r.Student)
                 .ToListAsync();
+        }
+        public async Task<int> UpdateReviewAsync(Review review)
+        {
+            context.Reviews.Update(review);
+            return await context.SaveChangesAsync();
+        }
+        public async Task<int> DeleteReviewAsync(string studentId, string courseId)
+        {
+            var review = await context.Reviews.FirstOrDefaultAsync(r => r.StudentId == studentId && r.CourseId == courseId);
+            context.Reviews.Remove(review);
+            return await context.SaveChangesAsync();
         }
     }
 }

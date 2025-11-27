@@ -10,7 +10,7 @@ namespace RACourses.DAL.Repositories.Interfaces
     public interface IStudentLessonProgressRepository : IGenericRepository<StudentLessonProgress>
     {
        Task<StudentLessonProgress> GetProgressAsync(string studentId, int lessonId);
-       Task<int> GetCompletedLessonsAsync(int courseId, string studentId);
+       Task<int> GetCompletedLessonsAsync(string courseId, string studentId);
 
 
     }

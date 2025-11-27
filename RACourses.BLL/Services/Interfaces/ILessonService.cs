@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace RACourses.BLL.Services.Interfaces
 {
-    public interface ILessonService:IGenericService<LessonRequest,LessonResponse,Lesson>
+    public interface ILessonService
     {
        Task<int> CreateLessonAsync(LessonRequest request, string userId, string userRole);
        Task<List<LessonResponse>> GetAllLessonsAsync(HttpRequest httpRequest);
